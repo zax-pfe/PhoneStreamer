@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PhoneStreamer · Desktop</title>
+  </head>
+  <body>
+    <main>
+      <video id="remote" autoplay playsinline muted></video>
+
+      <section id="pairing" class="panel">
+        <h1>PhoneStreamer</h1>
+        <p class="hint">Scanne ce QR code avec ton téléphone</p>
+        <canvas id="qr"></canvas>
+        <p class="hint">ou saisis ce code dans l'app mobile :</p>
+        <p id="peer-id" class="code">…</p>
+        <a id="phone-link" target="_blank" rel="noopener"></a>
+      </section>
+
+      <footer>
+        <span id="status" class="status">Connexion au serveur…</span>
+        <button id="fullscreen" type="button">Plein écran</button>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b0b0f" />
+    <title>PhoneStreamer · Mobile</title>
+  </head>
+  <body>
+    <main>
+      <video id="preview" autoplay playsinline muted></video>
+
+      <form id="connect" class="panel">
+        <h1>PhoneStreamer</h1>
+        <label for="code" class="hint">Code affiché sur le PC</label>
+        <input id="code" name="code" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="abc123" required />
+        <button type="submit" class="primary">Démarrer le stream</button>
+      </form>
+
+      <footer>
+        <span id="status" class="status">Prêt</span>
+        <div class="actions">
+          <button id="flip" type="button" hidden>Changer de caméra</button>
+          <button id="stop" type="button" hidden>Arrêter</button>
+        </div>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

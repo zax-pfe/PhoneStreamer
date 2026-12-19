@@ -21,7 +21,12 @@
 
       <footer>
         <span id="status" class="status">Connexion au serveur…</span>
-        <button id="fullscreen" type="button">Plein écran</button>
+        <div class="actions">
+          <button id="rotate-left" type="button" title="Tourner de 90° à gauche (touche Q)">↺</button>
+          <span id="angle" class="angle">0°</span>
+          <button id="rotate-right" type="button" title="Tourner de 90° à droite (touche D)">↻</button>
+          <button id="fullscreen" type="button">Plein écran</button>
+        </div>
       </footer>
     </main>
     <script type="module" src="/src/main.js"></script>

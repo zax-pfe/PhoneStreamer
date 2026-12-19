@@ -104,6 +104,31 @@ function start(forceNewId = false) {
   })
 }
 
+// ─── Rotation manuelle de la vidéo ──────────────────────────────
+// Tu tournes le téléphone, tu tournes la vidéo ici : ↺ / ↻ (ou touches Q / D)
+const $angle = document.querySelector('#angle')
+let angle = Number(localStorage.getItem('phonestreamer-desktop-angle')) || 0
+
+function applyRotation() {
+  $video.classList.toggle('quarter-turn', angle % 180 !== 0)
+  $video.style.setProperty('--angle', `${angle}deg`)
+  $angle.textContent = `${angle}°`
+}
+
+function rotate(delta) {
+  angle = (angle + delta + 360) % 360
+  localStorage.setItem('phonestreamer-desktop-angle', String(angle))
+  applyRotation()
+}
+
+document.querySelector('#rotate-left').addEventListener('click', () => rotate(-90))
+document.querySelector('#rotate-right').addEventListener('click', () => rotate(90))
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'q' || e.key === 'ArrowLeft') rotate(-90)
+  if (e.key === 'd' || e.key === 'ArrowRight') rotate(90)
+})
+applyRotation()
+
 $fullscreen.addEventListener('click', () => {
   if (document.fullscreenElement) document.exitFullscreen()
   else document.documentElement.requestFullscreen()

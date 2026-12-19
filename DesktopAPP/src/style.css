@@ -22,7 +22,20 @@ main {
   height: 100%;
   object-fit: contain;
   background: #000;
+  transform: rotate(var(--angle, 0deg));
 }
+
+/* Rotation de 90° : on inverse largeur/hauteur pour que l'image remplisse l'écran */
+#remote.quarter-turn {
+  inset: auto;
+  left: 50%;
+  top: 50%;
+  width: 100vh;
+  height: 100vw;
+  transform: translate(-50%, -50%) rotate(var(--angle));
+}
+
+.actions { display: flex; gap: 8px; }
 
 .panel {
   position: relative;
@@ -91,3 +104,10 @@ button {
   cursor: pointer;
 }
 button:hover { background: rgba(255, 255, 255, 0.2); }
+
+.angle {
+  min-width: 44px;
+  font: 13px ui-monospace, Consolas, monospace;
+  text-align: center;
+  align-self: center;
+}

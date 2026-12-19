@@ -1,0 +1,9 @@
+{
+  "name": "phonestreamer",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix DesktopAPP run dev",
+    "dev:phone": "npm --prefix PhoneAPP run dev",
+    "install:all": "npm --prefix DesktopAPP install && npm --prefix PhoneAPP install"
+  }
+}
